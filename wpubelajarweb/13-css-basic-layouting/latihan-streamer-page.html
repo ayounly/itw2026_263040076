@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <title> Bobon Santoso | Youtuber & Content Creator</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+
+
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Playfair Display', Arial, Sans-Serif;
+            background: linear-gradient(135deg, #452517, #6c4c4c);
+            color: #101010;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .top-banner {
+            background: linear-gradient(to right, #faee02, #ff9d00);
+            color: white;
+            text-align: center;
+            padding: 12px;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgb(0 0 0 / 0.3);
+            text-shadow: 1px 1px 2px rgb(0 0 0 / 0.4);
+        }
+
+        .navbar {
+            background-color: #d6bda4;
+            padding: 15px 50px;
+            border-bottom: 2px solid #f8f5f5;
+            overflow: auto;
+            position: sticky;
+            top: 0;
+            z-index: 9999;
+        }
+
+        .navbar .nav-logo {
+            float: left;
+            color: #410303;
+            font-size: 24px;
+            text-decoration: none;
+            letter-spacing: 1px;
+            font-weight: bold;
+        }
+
+        .navbar .nav-menu {
+            float: right;
+            list-style: none;
+            margin-top: 5px;
+        }
+
+        .navbar .nav-menu li {
+            display: inline-block;
+            margin-left: 25px;
+        }
+
+        .navbar .nav-menu li a {
+            color: #fcfafacb;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            text-transform: uppercase;
+            position: relative;
+        }
+
+        .navbar .nav-menu li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            left: 0;
+            bottom: -4px;
+            background-color: #4a2e2e;
+            transition: width 0.3s;
+        }
+
+        .navbar .nav-menu li a:hover::after {
+            width: 100%;
+        }
+
+        main {
+            width: 90%;
+            max-width: 1000px;
+            margin: 40px auto;
+        }
+
+        main .bio {
+            background-color: #f1f5f9;
+            padding: 35px;
+            border-radius: 16px;
+            margin-bottom: 50px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 10px 30px rgb(0 0 0 / 0.5);
+        }
+
+        main .bio img {
+            float: left;
+            width: 160px;
+            height: 200px;
+            border-radius: 12px;
+            margin-right: 20px;
+            margin-bottom: 5px;
+        }
+
+        main .bio h2 {
+            margin-bottom: 15px;
+            font-size: 32px;
+            background: linear-gradient(to right, #812c2c, #a59999);
+            background-clip: text;
+            color: transparent;
+        }
+
+        main .bio p {
+            margin-bottom: 15px;
+        }
+
+        main .card-container {
+            margin-bottom: 60px;
+            text-align: center;
+        }
+
+        main .card-container .profile-wrapper {
+            display: inline-block;
+            border: 6px solid white;
+            border-radius: 12px;
+            box-shadow: 0 25px 50px rgb(0 0 0 / 0.5);
+            overflow: hidden;
+            position: relative;
+        }
+
+        main .card-container .profile-wrapper img {
+            width: 100%;
+            display: block;
+            max-width: 600px;
+        }
+
+        main .card-container .profile-wrapper .badge {
+            background-color: #fd2f2f;
+            color: rgb(250, 249, 249);
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 8px;
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 10px rgb(0 0 0 / 0.3);
+        }
+
+        main .schedule {
+            background-color: #f1f5f9;
+            padding: 30px;
+            border: 1px dashed #e2e8f0;
+            margin-bottom: 60px;
+        }
+
+
+        :is(.schedule, .gallery) h3 {
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 24px;
+        }
+
+        main .schedule ul {
+            list-style: none;
+            text-align: center;
+        }
+
+        main .schedule ul li {
+            margin-bottom: 10px;
+            padding: 10px;
+            transition: 0.3s
+        }
+
+        main .schedule ul li:nth-child(even) {
+            background-color: rgba(1, 22, 57, 0.267);
+            border-radius: 6px;
+        }
+
+        main .schedule ul li:hover {
+            transform: scale(1.02);
+            color: #101831;
+        }
+
+        main .schedule ul li b {
+            color: #182c46;
+        }
+
+        main .gallery {
+            text-align: center;
+        }
+
+        main .gallery h3 {
+            text-align: left;
+            margin-bottom: 30px;
+            border-left: 6px solid #d6bda4;
+            padding-left: 15px;
+        }
+
+        main .gallery .video-item {
+            display: inline-block;
+            width: 23%;
+            margin: 14%;
+            margin: 1%;
+            background-color: #f1f5f9;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            text-align: left;
+            transition: 0.3s;
+        }
+
+        main .gallery .video-item:hover {
+            box-shadow: 0 10px 20px rgba(180, 149, 146, 0.3);
+            transform: translateY(-5px);
+            cursor: pointer;
+        }
+
+        main .gallery:has(.video-item:hover) .video-item:not(:hover) {
+            opacity: 0.5;
+            filter: grayscale(80%);
+        }
+
+        main .gallery .video-item img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+        }
+
+        main .gallery .video-item .video-info {
+            padding: 15px;
+        }
+
+        main .gallery .video-item .video-info h4 {
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        main .gallery .video-item .video-info p {
+            font-size: 12px;
+            color: #555;
+        }
+
+        .chat-btn {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            width: 50px;
+            height: 50px;
+            background-color: #d6bda4;
+            color: white;
+            border-radius: 50%;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 27px;
+            text-align: center;
+            line-height: 50px;
+            box-shadow: 0 15px 30px rgb(0 0 0 / 0.4);
+            transition: 0.3s;
+        }
+
+        .chat-btn:hover {
+            background-color: #816a6a;
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Promo Banner -->
+    <div class="top-banner">
+        🚀 NEW MERCH DROP! USE CODE "ZPRO" FOR 20% OFF ALL HOODIES.
+    </div>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <a href="#" class="nav-logo">Bobon Santoso</a>
+        <ul class="nav-menu">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Videos</a></li>
+            <li><a href="#">About</a></li>
+        </ul>
+    </nav>
+    <main>
+        <!-- About Section -->
+        <section class="bio">
+            <img src="https://ceknricek.com/wp-content/uploads/2026/02/543845194_18525869290017471_1081042959184541146_n-1153x1536.jpg"
+                alt="Bobon Santoso Profile" class="bio-img">
+            <h2>Halo, saya Bobon Santoso!</h2>
+            <p>Banyak orang mengenal saya sebagai "Chef Rakyat Indonesia" atau kreator konten yang hobi bikin heboh di
+                dapur raksasa. Perjalanan saya sebagai YouTuber dimulai pada tahun 2019 di Bali. Awalnya, saya sering
+                membuat konten eksperimen kuliner ekstrem dan tantangan unik yang mungkin terlihat gila dan di luar
+                kebiasaan. Namun, seiring berjalannya waktu, fokus dan keahlian utama saya di YouTube berkembang ke satu
+                misi yang jauh lebih berdampak: Masak Besar dan Berbagi.
+            </p>
+            <p>Melalui wajan raksasa dan program seperti Kuali Merah Putih, saya berkeliling ke berbagai penjuru
+                Indonesia—mulai dari pelosok desa, daerah bencana, hingga ke tanah Papua—untuk memasak ribuan porsi
+                makanan sekaligus dan membagikannya langsung kepada masyarakat yang membutuhkan. Bagi saya, memasak
+                bukan cuma soal rasa atau hiburan semata, tapi juga cara paling tulus untuk menyatukan orang dan berbagi
+                kebahagiaan.
+            </p>
+            <p><strong>Selamat datang di ruang digital saya. Mari terus memasak, berbagi, dan menebar kebaikan untuk
+                    sesama!</strong></p>
+        </section>
+        <!-- Profile Status -->
+        <section class="card-container">
+            <figure class="profile-wrapper">
+                <span class="badge">● LIVE NOW</span>
+                <img src="https://asset.kompas.com/crops/_Yys4cglEyT3wRTNIlU-bFJZlV0=/0x0:0x0/1200x800/data/photo/2024/10/05/670143fa6bc48.jpg"
+                    alt="Main Profile Display">
+            </figure>
+
+        </section>
+        <!-- Weekly Schedule -->
+        <section class="schedule">
+            <h3>🧑🏼‍🍳 Current Streaming Schedule</h3>
+            <ul>
+                <li>Senin: <b>03.00 - 05.00</b> (Belanja & Prep Kuali)</li>
+                <li>Rabu: <b>19.00 - 22.00</b> (Live! Dagang Rugi)</li>
+                <li>Jumat: <b>20.00 - Late</b> (Ngobrol Santai & Q&A)</li>
+                <li>Sabtu: <b>15.00 - 18.00</b> (Gerebek Kuliner Daerah)</li>
+            </ul>
+        </section>
+        <!-- Highlights Gallery -->
+        <section class="gallery">
+            <h3>Latest Highlights</h3>
+            <figure class="video-item">
+                <img src="https://picsum.photos/id/101/400/250" alt="Clip 1">
+                <figcaption class="video-info">
+                    <h4>Crazy 360 No Scope!</h4>
+                    <p>1.2M Views • 12 hours ago</p>
+                </figcaption>
+            </figure>
+            <figure class="video-item">
+                <img src="https://picsum.photos/id/102/400/250" alt="Clip 2">
+                <figcaption class="video-info">
+                    <h4>New Meta? Best Weapon!</h4>
+                    <p>850K Views • 1 day ago</p>
+                </figcaption>
+            </figure>
+            <figure class="video-item">
+                <img src="https://picsum.photos/id/103/400/250" alt="Clip 3">
+                <figcaption class="video-info">
+                    <h4>Clutch Master: 1 vs 4</h4>
+                    <p>2.4M Views • 3 days ago</p>
+                </figcaption>
+            </figure>
+            <figure class="video-item">
+                <img src="https://picsum.photos/id/104/400/250" alt="Clip 4">
+
+                 
+
+                <figcaption class="video-info">
+                    <h4>Top 5 Stream Fails</h4>
+                    <p>400K Views • 1 week ago</p>
+                </figcaption>
+            </figure>
+        </section>
+    </main>
+    <!-- Chat Button -->
+    <a href="#" class="chat-btn" title="Join Discord Support">💬</a>
+</body>
+
+</html>
